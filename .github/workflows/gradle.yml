@@ -25,26 +25,29 @@ jobs:
           java-version: '17'
           distribution: temurin
 
-      - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v4
-
-      - name: Find project folder
+      - name: Find Gradle project
         id: project
         run: |
-          FILE=$(find . -name settings.gradle -o -name settings.gradle.kts | head -n 1)
+          FILE=$(find . -type f \( -name build.gradle -o -name build.gradle.kts \) \
+            -not -path '*/build/*' | head -n 1)
+
           if [ -z "$FILE" ]; then
-            echo "Không tìm thấy settings.gradle"
+            echo "ERROR: Không tìm thấy build.gradle hoặc build.gradle.kts"
             exit 1
           fi
+
           DIR=$(dirname "$FILE")
           echo "dir=$DIR" >> "$GITHUB_OUTPUT"
-          echo "Project folder: $DIR"
+          echo "Found project: $DIR"
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.8'
 
       - name: Build mod
         working-directory: ${{ steps.project.outputs.dir }}
-        run: |
-          chmod +x gradlew
-          ./gradlew build
+        run: gradle build
 
       - name: Upload mod JAR
         uses: actions/upload-artifact@v4
