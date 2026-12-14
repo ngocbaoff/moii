@@ -1,0 +1,28 @@
+modLoader="javafml"
+loaderVersion="[49,)"
+license="MIT"
+
+[[mods]]
+modId="stackmod"
+version="1.0.0"
+displayName="Mega Stack & Green Hat"
+description='''
+Nang gioi han stack len toi da 9000 va them Mu Xanh La (do ben vo han, bat tu, cam tay trai de bay).
+'''
+
+[[mixins]]
+config="stackmod.mixins.json"
+
+[[dependencies.stackmod]]
+modId="forge"
+mandatory=true
+versionRange="[49,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.stackmod]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.4,1.21)"
+ordering="NONE"
+side="BOTH"

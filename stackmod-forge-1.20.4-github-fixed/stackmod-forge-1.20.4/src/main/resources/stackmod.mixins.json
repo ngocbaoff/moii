@@ -1,0 +1,16 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.example.stackmod.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "refmap": "stackmod.refmap.json",
+  "mixins": [
+    "ItemMixin",
+    "ContainerMixin",
+    "ItemStackMixin",
+    "FriendlyByteBufMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
